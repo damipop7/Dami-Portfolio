@@ -537,26 +537,18 @@
     /* ─── SKILLS ─────────────────────────────────────────── */
     .skills-section { background:var(--black); }
     .skills-inner { max-width:1200px; margin:0 auto; }
-    #tag-cloud {
-        display:flex; flex-wrap:wrap; gap:1rem;
-    }
-    .tag-cloud-item {
-        padding:.44rem 1.1rem;
-        background:var(--panel);
+    .word-cloud-wrap {
+        position:relative;
+        width:100%; height:500px;
+        margin-top:1rem;
         border: 1px solid var(--border);
-        border-radius:4px;
-        color:var(--grey);
-        font-family:'Space Mono', monospace;
-        font-size:.74rem;
-        transition: all .3s var(--ease);
-        cursor:none;
+        border-radius:var(--r);
+        overflow:hidden;
+        background: radial-gradient(ellipse 65% 65% at 50% 50%, rgba(3,70,148,.07) 0%, transparent 70%);
     }
-    .tag-cloud-item:hover {
-        background:var(--blue);
-        color:var(--white);
-        border-color:var(--blue);
-        transform: translateY(-4px);
-        box-shadow: 0 8px 24px var(--blue-glow);
+    #word-cloud-canvas {
+        width:100%; height:100%;
+        display:block; cursor:none;
     }
 
     /* ─── PROJECTS ───────────────────────────────────────── */
@@ -984,6 +976,9 @@
                 <span class="chip">React</span>
                 <span class="chip">TensorFlow</span>
             </div>
+            <div style="margin-top:2.25rem;">
+                <a href="about.html" class="btn btn-ghost">More About Me ↗</a>
+            </div>
         </div>
     </div>
 </section>
@@ -993,7 +988,9 @@
     <div class="skills-inner">
         <p class="section-label reveal">Tech Stack</p>
         <h2 class="section-title reveal" style="transition-delay:.1s">Skills &<br>Technologies</h2>
-        <div id="tag-cloud"></div>
+        <div class="word-cloud-wrap reveal" style="transition-delay:.15s">
+            <canvas id="word-cloud-canvas"></canvas>
+        </div>
     </div>
 </section>
 
@@ -1287,24 +1284,94 @@ doubled.forEach(s=>{
     $ticker.appendChild(el);
 });
 
-/* ── TAG CLOUD ─────────────────────────────────────────── */
-const skills = [
-    {text:'Python',w:50},{text:'Machine Learning',w:45},{text:'Data Science',w:42},
-    {text:'JavaScript',w:40},{text:'Tableau',w:38},{text:'Pandas',w:36},
-    {text:'SQL',w:35},{text:'React',w:35},{text:'Salesforce',w:34},
-    {text:'NumPy',w:34},{text:'scikit-learn',w:33},{text:'TensorFlow',w:32},
-    {text:'D3.js',w:30},{text:'Power BI',w:30},{text:'NLP',w:28},
-    {text:'Git',w:28},{text:'HTML/CSS',w:26},{text:'Docker',w:26},
-    {text:'Azure',w:24},{text:'Three.js',w:22},{text:'VADER',w:22},{text:'WebGL',w:18}
-];
-const $cloud = document.getElementById('tag-cloud');
-skills.forEach(s=>{
-    const el = document.createElement('span');
-    el.className = 'tag-cloud-item';
-    el.textContent = s.text;
-    el.style.fontSize = (0.74+(s.w/50)*0.6)+'em';
-    $cloud.appendChild(el);
-});
+/* ── WORD CLOUD (CANVAS) ─────────────────────────────────── */
+(function(){
+    const canvas = document.getElementById('word-cloud-canvas');
+    if(!canvas) return;
+    const SKILLS = [
+        {t:'Python',          w:10},{t:'Machine Learning',w: 9},{t:'Data Science',   w: 9},
+        {t:'SQL',             w: 8},{t:'JavaScript',     w: 8},{t:'Tableau',         w: 7},
+        {t:'Pandas',          w: 7},{t:'React',          w: 6},{t:'Salesforce',      w: 6},
+        {t:'NumPy',           w: 5},{t:'scikit-learn',   w: 5},{t:'TensorFlow',      w: 5},
+        {t:'D3.js',           w: 5},{t:'Power BI',       w: 4},{t:'NLP',             w: 4},
+        {t:'Git',             w: 4},{t:'HTML / CSS',     w: 4},{t:'Docker',          w: 3},
+        {t:'Azure',           w: 3},{t:'Three.js',       w: 3},{t:'VADER',           w: 2},
+        {t:'WebGL',           w: 2},{t:'C++',            w: 2},{t:'Godot',           w: 2},
+    ];
+    const DPR = Math.min(window.devicePixelRatio||1, 2);
+    let placed = [], hovIdx = -1;
+
+    function fpx(w){ return (10 + w*4.2) * DPR; }
+
+    function setSize(){
+        canvas.width  = canvas.offsetWidth  * DPR;
+        canvas.height = canvas.offsetHeight * DPR;
+    }
+
+    function placeAll(){
+        placed = [];
+        const ctx = canvas.getContext('2d');
+        const W=canvas.width, H=canvas.height, CX=W/2, CY=H/2;
+        for(const sk of SKILLS){
+            const fs=fpx(sk.w);
+            ctx.font=`700 ${fs}px "Space Mono",monospace`;
+            const tw=ctx.measureText(sk.t).width;
+            const th=fs*0.82;
+            const PAD=9*DPR;
+            let ok=false, θ=0;
+            while(θ<420){
+                const r=2.1*θ;
+                const x=CX+r*Math.cos(θ)-tw/2;
+                const y=CY+r*Math.sin(θ)+th/2;
+                if(x-PAD>=0&&y-th-PAD>=0&&x+tw+PAD<=W&&y+PAD<=H){
+                    const bx=x-PAD,by=y-th-PAD,bw=tw+PAD*2,bh=th+PAD*2;
+                    let hit=false;
+                    for(const p of placed){
+                        if(bx<p.bx+p.bw&&bx+bw>p.bx&&by<p.by+p.bh&&by+bh>p.by){hit=true;break;}
+                    }
+                    if(!hit){placed.push({sk,fs,x,y,tw,th,bx,by,bw,bh});ok=true;break;}
+                }
+                θ+=0.13;
+            }
+        }
+    }
+
+    function render(hi){
+        const ctx=canvas.getContext('2d');
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        placed.forEach((p,i)=>{
+            const hov=i===hi;
+            ctx.save();
+            ctx.font=`700 ${p.fs}px "Space Mono",monospace`;
+            if(hov){
+                ctx.fillStyle='#2d7dd2';
+                ctx.shadowColor='rgba(3,70,148,1)';
+                ctx.shadowBlur=20*DPR;
+            } else {
+                const a=0.2+(p.sk.w/10)*0.8;
+                ctx.fillStyle=p.sk.w>=8?`rgba(255,255,255,${a})`:p.sk.w>=5?`rgba(180,205,240,${a})`:`rgba(138,143,158,${a+.08})`;
+            }
+            ctx.fillText(p.sk.t,p.x,p.y);
+            ctx.restore();
+        });
+    }
+
+    canvas.addEventListener('mousemove',e=>{
+        const r=canvas.getBoundingClientRect();
+        const mx=(e.clientX-r.left)*DPR, my=(e.clientY-r.top)*DPR;
+        let f=-1;
+        for(let i=0;i<placed.length;i++){
+            const p=placed[i];
+            if(mx>=p.bx&&mx<=p.bx+p.bw&&my>=p.by&&my<=p.by+p.bh){f=i;break;}
+        }
+        if(f!==hovIdx){hovIdx=f;render(hovIdx);}
+    });
+    canvas.addEventListener('mouseleave',()=>{hovIdx=-1;render(-1);});
+
+    function init(){setSize();document.fonts.ready.then(()=>{placeAll();render(-1);});}
+    new ResizeObserver(init).observe(canvas);
+    init();
+})();
 
 /* ── GALLERY ARROWS ────────────────────────────────────── */
 const $track = document.getElementById('gallery-track');
