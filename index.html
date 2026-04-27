@@ -3,279 +3,1489 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Oluwadamilola (Dami) Popoola - Full Stack Developer & Data Scientist Portfolio">
-    <title>Dami Portfolio</title>
-    <!-- Preload critical assets -->
+    <meta name="description" content="Oluwadamilola (Dami) Popoola — Design + Analysis. Data Scientist, Designer, Builder.">
+    <title>Dami Popoola</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
-    <link rel="stylesheet" href="style.css">
+
+    <style>
+    /* ─── TOKENS ──────────────────────────────────────────── */
+    :root {
+        --blue:       #034694;
+        --blue-mid:   #1a5cb8;
+        --blue-light: #2d7dd2;
+        --blue-glow:  rgba(3,70,148,0.5);
+        --black:      #060810;
+        --off-black:  #0d1017;
+        --panel:      #111622;
+        --border:     rgba(255,255,255,0.07);
+        --white:      #ffffff;
+        --grey:       #8a8f9e;
+        --r:          8px;
+        --ease:       cubic-bezier(.16,1,.3,1);
+    }
+
+    /* ─── RESET ───────────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+        font-family: 'DM Sans', sans-serif;
+        background: var(--black);
+        color: var(--white);
+        overflow-x: hidden;
+        cursor: none;
+    }
+    img { display:block; max-width:100%; }
+    a   { color:inherit; text-decoration:none; }
+
+    /* ─── CUSTOM CURSOR ───────────────────────────────────── */
+    #cursor-dot, #cursor-ring {
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        top: 0; left: 0;
+    }
+    #cursor-dot {
+        width: 6px; height: 6px;
+        background: var(--white);
+        transform: translate(-50%,-50%);
+        transition: transform .1s;
+    }
+    #cursor-ring {
+        width: 36px; height: 36px;
+        border: 1.5px solid var(--blue);
+        transform: translate(-50%,-50%);
+        transition: width .22s var(--ease), height .22s var(--ease),
+                    border-color .22s, background .22s;
+    }
+    body.cursor-hover #cursor-ring {
+        width: 58px; height: 58px;
+        border-color: var(--white);
+        background: rgba(3,70,148,.08);
+    }
+    body.cursor-link #cursor-ring {
+        width: 48px; height: 48px;
+        border-color: var(--blue-light);
+    }
+
+    /* ─── GRAIN OVERLAY ───────────────────────────────────── */
+    body::before {
+        content: '';
+        position: fixed; inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 9000;
+        opacity: .42;
+    }
+
+    /* ─── HEADER ──────────────────────────────────────────── */
+    .site-header {
+        position: fixed; top:0; left:0; right:0;
+        z-index: 800;
+        padding: 1.25rem 3rem;
+        display: flex; align-items:center; justify-content:space-between;
+        border-bottom: 1px solid transparent;
+        transition: background .4s, border-color .4s;
+    }
+    .site-header.scrolled {
+        background: rgba(6,8,16,.9);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-color: var(--border);
+    }
+    .nav-logo {
+        display:flex; align-items:center; gap:.7rem;
+    }
+    .nav-logo-img {
+        width:34px; height:34px;
+        border-radius:50%;
+        border: 2px solid var(--blue);
+        object-fit:cover;
+        transition: border-color .3s, transform .3s;
+    }
+    .nav-logo:hover .nav-logo-img {
+        border-color: var(--white);
+        transform: rotate(6deg);
+    }
+    .nav-wordmark {
+        font-family: 'Space Mono', monospace;
+        font-size: .76rem;
+        letter-spacing: .14em;
+    }
+    .nav-wordmark .accent { color: var(--blue); }
+
+    .nav-links {
+        display:flex; gap:2rem; list-style:none;
+    }
+    .nav-links a {
+        font-size: .8rem;
+        letter-spacing: .06em;
+        color: var(--grey);
+        transition: color .25s;
+        position: relative;
+    }
+    .nav-links a::after {
+        content:'';
+        position:absolute; bottom:-3px; left:0;
+        width:0; height:1px;
+        background: var(--blue);
+        transition: width .35s var(--ease);
+    }
+    .nav-links a:hover { color:var(--white); }
+    .nav-links a:hover::after { width:100%; }
+
+    .nav-hamburger {
+        display:none;
+        flex-direction:column; gap:5px;
+        background:none; border:none; cursor:none; padding:4px;
+    }
+    .nav-hamburger span {
+        display:block;
+        width:24px; height:2px;
+        background:var(--white);
+        transition: all .35s var(--ease);
+    }
+    .nav-hamburger.open span:nth-child(1){ transform:translateY(7px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2){ opacity:0; transform:scaleX(0); }
+    .nav-hamburger.open span:nth-child(3){ transform:translateY(-7px) rotate(-45deg); }
+
+    .nav-drawer {
+        position:fixed; top:0; right:-100%; width:280px; height:100%;
+        background: var(--off-black);
+        border-left: 1px solid var(--border);
+        z-index:900;
+        padding:5rem 2rem 2rem;
+        transition: right .45s var(--ease);
+    }
+    .nav-drawer.open { right:0; }
+    .nav-drawer ul { list-style:none; display:flex; flex-direction:column; gap:1.5rem; }
+    .nav-drawer ul a {
+        font-size:1.15rem;
+        color:var(--grey);
+        transition: color .25s;
+    }
+    .nav-drawer ul a:hover { color:var(--white); }
+
+    /* ─── HERO ────────────────────────────────────────────── */
+    .hero {
+        position: relative;
+        min-height: 100vh;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        align-items: center;
+        gap: 4rem;
+        padding: 0 3rem 0 3rem;
+        padding-top: 80px;
+        overflow: hidden;
+    }
+
+    .hero-grid {
+        position: absolute; inset:0;
+        background-image:
+            linear-gradient(var(--border) 1px, transparent 1px),
+            linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 80px 80px;
+        mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
+        -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 20%, transparent 100%);
+        animation: grid-drift 26s linear infinite;
+        z-index: 0;
+    }
+    @keyframes grid-drift {
+        from { background-position: 0 0; }
+        to   { background-position: 80px 80px; }
+    }
+
+    .hero-spotlight {
+        position:absolute; inset:0;
+        background: radial-gradient(ellipse 55% 65% at 72% 48%, rgba(3,70,148,.2) 0%, transparent 70%);
+        pointer-events:none; z-index:0;
+    }
+
+    /* ─── HERO TEXT SIDE ─────────────────────────────────── */
+    .hero-content {
+        position:relative; z-index:2;
+        will-change: transform, opacity;
+    }
+    .hero-kicker {
+        font-family: 'Space Mono', monospace;
+        font-size: .68rem;
+        letter-spacing: .28em;
+        color: var(--blue-mid);
+        text-transform: uppercase;
+        margin-bottom: 1.5rem;
+        opacity:0;
+        animation: fadeUp .8s var(--ease) .25s forwards;
+    }
+    .hero-title {
+        font-family: 'Bebas Neue', sans-serif;
+        font-size: clamp(4.5rem, 9.5vw, 10rem);
+        line-height: .9;
+        letter-spacing: .01em;
+    }
+    .hero-title .line { display:block; overflow:hidden; }
+    .hero-title .line-inner {
+        display:block;
+        transform: translateY(110%);
+        animation: lineUp .95s var(--ease) forwards;
+    }
+    .hero-title .line:nth-child(1) .line-inner { animation-delay: .35s; }
+    .hero-title .line:nth-child(2) .line-inner { animation-delay: .52s; }
+    .hero-title .accent { color: var(--blue); }
+    .hero-title .stroke {
+        -webkit-text-stroke: 2px var(--white);
+        color: transparent;
+    }
+    @keyframes lineUp {
+        to { transform: translateY(0); }
+    }
+
+    .hero-desc {
+        margin-top: 1.75rem;
+        max-width: 440px;
+        color: var(--grey);
+        font-size: 1rem;
+        font-weight: 300;
+        line-height: 1.8;
+        opacity:0;
+        animation: fadeUp .9s var(--ease) .78s forwards;
+    }
+    .hero-desc strong { color: var(--white); font-weight:500; }
+
+    .hero-cta {
+        margin-top: 2.25rem;
+        display:flex; gap:1rem; flex-wrap:wrap;
+        opacity:0;
+        animation: fadeUp .9s var(--ease) .98s forwards;
+    }
+    .btn {
+        padding: .75rem 2rem;
+        border-radius: 2px;
+        font-size: .78rem;
+        letter-spacing: .1em;
+        text-transform: uppercase;
+        font-family: 'Space Mono', monospace;
+        transition: all .3s var(--ease);
+        cursor: none;
+    }
+    .btn-primary {
+        background: var(--blue);
+        color: var(--white);
+        border: 1.5px solid var(--blue);
+    }
+    .btn-primary:hover {
+        background: transparent;
+        box-shadow: 0 0 32px var(--blue-glow);
+    }
+    .btn-ghost {
+        background: transparent;
+        color: var(--white);
+        border: 1.5px solid rgba(255,255,255,.2);
+    }
+    .btn-ghost:hover {
+        border-color: var(--blue);
+        color: var(--blue);
+    }
+
+    .hero-scroll {
+        position: absolute; bottom:2.5rem; left:3rem;
+        display:flex; align-items:center; gap:.75rem;
+        font-family: 'Space Mono', monospace;
+        font-size: .6rem;
+        letter-spacing: .22em;
+        color: var(--grey);
+        z-index:2;
+        opacity:0;
+        animation: fadeIn 1s var(--ease) 1.4s forwards;
+    }
+    .hero-scroll-line {
+        width:40px; height:1px;
+        background: linear-gradient(to right, transparent, var(--blue));
+        animation: pulse-line 2s ease-in-out infinite;
+    }
+    @keyframes pulse-line {
+        0%,100% { opacity:.5; width:40px; }
+        50%      { opacity:1;  width:56px; }
+    }
+
+    /* ─── PORTRAIT DUAL-STATE ────────────────────────────── */
+    .hero-image {
+        position:relative; z-index:2;
+        opacity:0;
+        animation: fadeUp 1s var(--ease) .55s forwards;
+        will-change: transform;
+    }
+    .portrait-wrap {
+        position:relative;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+    /* offset accent border */
+    .portrait-wrap::before {
+        content:'';
+        position:absolute;
+        top:-14px; left:-14px; right:14px; bottom:14px;
+        border: 1px solid var(--blue);
+        border-radius: 12px;
+        z-index:0;
+        transition: all .5s var(--ease), box-shadow .5s;
+    }
+    .portrait-container {
+        position:relative;
+        border-radius: 10px;
+        overflow: hidden;
+        z-index:1;
+        cursor: none;
+    }
+    .portrait-container:hover ~ .portrait-wrap::before,
+    .portrait-wrap:hover::before {
+        top:-22px; left:-22px; right:22px; bottom:22px;
+        box-shadow: 0 0 48px var(--blue-glow);
+        border-color: var(--blue-light);
+    }
+    .portrait-img {
+        width:100%;
+        aspect-ratio: 3/4;
+        object-fit:cover;
+        display:block;
+        filter: grayscale(12%) brightness(.92);
+        transition: filter .7s var(--ease);
+    }
+    .portrait-container:hover .portrait-img,
+    .portrait-container.data-mode .portrait-img {
+        filter: grayscale(45%) brightness(.68) hue-rotate(195deg) saturate(1.4);
+    }
+
+    /* data network canvas overlay */
+    #portrait-canvas {
+        position:absolute; inset:0;
+        width:100%; height:100%;
+        opacity:0;
+        transition: opacity .55s var(--ease);
+        mix-blend-mode: screen;
+        pointer-events:none;
+    }
+    .portrait-container:hover #portrait-canvas,
+    .portrait-container.data-mode #portrait-canvas {
+        opacity: 1;
+    }
+
+    /* floating data labels */
+    .data-label {
+        position:absolute;
+        font-family:'Space Mono', monospace;
+        font-size:.54rem;
+        letter-spacing:.14em;
+        color: var(--blue-light);
+        padding:.2rem .55rem;
+        border: 1px solid rgba(45,125,210,.5);
+        border-radius:2px;
+        background: rgba(6,8,16,.75);
+        opacity:0;
+        transform: translateY(8px);
+        transition: opacity .4s var(--ease), transform .4s var(--ease);
+        white-space:nowrap;
+        pointer-events:none;
+        z-index:10;
+    }
+    .portrait-container:hover .data-label,
+    .portrait-container.data-mode .data-label { opacity:1; transform:translateY(0); }
+    .data-label[data-pos="tl"] { top:10%; left:8%;  transition-delay:.08s; }
+    .data-label[data-pos="tr"] { top:32%; right:7%; transition-delay:.18s; }
+    .data-label[data-pos="ml"] { top:58%; left:10%; transition-delay:.13s; }
+    .data-label[data-pos="br"] { bottom:16%; right:8%; transition-delay:.22s; }
+
+    /* bottom gradient fade */
+    .portrait-bottom-fade {
+        position:absolute; bottom:0; left:0; right:0;
+        height:45%;
+        background: linear-gradient(to top, var(--black) 0%, transparent 100%);
+        pointer-events:none;
+    }
+
+    /* ─── SKILLS TICKER ──────────────────────────────────── */
+    .ticker-wrap {
+        overflow:hidden;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+        padding: .9rem 0;
+        background: var(--off-black);
+    }
+    .ticker-track {
+        display:flex;
+        width:max-content;
+        animation: ticker 32s linear infinite;
+    }
+    .ticker-track:hover { animation-play-state:paused; }
+    .ticker-item {
+        display:flex; align-items:center; gap:.7rem;
+        padding:0 2rem;
+        font-family:'Space Mono', monospace;
+        font-size:.7rem;
+        letter-spacing:.12em;
+        color: var(--grey);
+        white-space:nowrap;
+        transition: color .25s;
+    }
+    .ticker-item:hover { color:var(--white); }
+    .ticker-dot {
+        width:4px; height:4px;
+        border-radius:50%;
+        background:var(--blue);
+        flex-shrink:0;
+    }
+    @keyframes ticker {
+        from { transform: translateX(0); }
+        to   { transform: translateX(-50%); }
+    }
+
+    /* ─── SECTION COMMONS ────────────────────────────────── */
+    .section { padding: 8rem 3rem; }
+    .section-inner { max-width:1200px; margin:0 auto; }
+    .section-label {
+        font-family:'Space Mono', monospace;
+        font-size:.65rem;
+        letter-spacing:.24em;
+        color:var(--blue-mid);
+        text-transform:uppercase;
+        margin-bottom:.85rem;
+    }
+    .section-title {
+        font-family:'Bebas Neue', sans-serif;
+        font-size: clamp(2.8rem, 5.5vw, 5rem);
+        line-height:1;
+        margin-bottom:3rem;
+    }
+
+    /* scroll reveal */
+    .reveal {
+        opacity:0;
+        transform: translateY(38px);
+        transition: opacity .85s var(--ease), transform .85s var(--ease);
+    }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ─── ABOUT ──────────────────────────────────────────── */
+    .about-section {
+        background: var(--off-black);
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+    }
+    .about-inner {
+        max-width:1200px; margin:0 auto;
+        display:grid;
+        grid-template-columns: 1fr 1.55fr;
+        gap:6rem;
+        align-items:center;
+    }
+    .about-image-wrap {
+        position:relative;
+    }
+    .about-image-wrap::before {
+        content:'';
+        position:absolute;
+        top:-12px; left:-12px; right:12px; bottom:12px;
+        border: 1px solid var(--blue);
+        border-radius:var(--r);
+        z-index:0;
+        transition: all .45s var(--ease), box-shadow .45s;
+    }
+    .about-image-wrap:hover::before {
+        top:-20px; left:-20px;
+        box-shadow: 0 0 32px var(--blue-glow);
+    }
+    .about-image-wrap img {
+        position:relative; z-index:1;
+        width:100%; aspect-ratio:3/4;
+        object-fit:cover;
+        border-radius:var(--r);
+        filter: grayscale(18%);
+        transition: filter .4s;
+    }
+    .about-image-wrap:hover img { filter:grayscale(0); }
+    .about-text p {
+        color:var(--grey);
+        font-size:1.04rem;
+        line-height:1.82;
+        margin-bottom:1.2rem;
+        font-weight:300;
+    }
+    .about-text p strong { color:var(--white); font-weight:500; }
+    .about-chips {
+        display:flex; flex-wrap:wrap; gap:.5rem;
+        margin-top:2rem;
+    }
+    .chip {
+        padding:.3rem .88rem;
+        border: 1px solid var(--border);
+        border-radius:999px;
+        font-size:.74rem;
+        color:var(--grey);
+        font-family:'Space Mono', monospace;
+        transition: border-color .25s, color .25s, background .25s;
+        cursor:none;
+    }
+    .chip:hover {
+        border-color:var(--blue);
+        color:var(--white);
+        background:rgba(3,70,148,.1);
+    }
+
+    /* ─── SKILLS ─────────────────────────────────────────── */
+    .skills-section { background:var(--black); }
+    .skills-inner { max-width:1200px; margin:0 auto; }
+    #tag-cloud {
+        display:flex; flex-wrap:wrap; gap:1rem;
+    }
+    .tag-cloud-item {
+        padding:.44rem 1.1rem;
+        background:var(--panel);
+        border: 1px solid var(--border);
+        border-radius:4px;
+        color:var(--grey);
+        font-family:'Space Mono', monospace;
+        font-size:.74rem;
+        transition: all .3s var(--ease);
+        cursor:none;
+    }
+    .tag-cloud-item:hover {
+        background:var(--blue);
+        color:var(--white);
+        border-color:var(--blue);
+        transform: translateY(-4px);
+        box-shadow: 0 8px 24px var(--blue-glow);
+    }
+
+    /* ─── PROJECTS ───────────────────────────────────────── */
+    .projects-section {
+        background:var(--off-black);
+        border-top: 1px solid var(--border);
+    }
+    .projects-inner { max-width:1200px; margin:0 auto; }
+    .projects-grid {
+        display:grid;
+        grid-template-columns: repeat(12,1fr);
+        gap:1.25rem;
+    }
+
+    .project-card {
+        position:relative;
+        background:var(--panel);
+        border: 1px solid var(--border);
+        border-radius:var(--r);
+        overflow:hidden;
+        transition: transform .45s var(--ease), border-color .3s, box-shadow .45s;
+        cursor:none;
+    }
+    .project-card:hover {
+        transform: translateY(-8px);
+        border-color: rgba(3,70,148,.55);
+        box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 48px var(--blue-glow);
+    }
+    .card-wide   { grid-column:span 8; }
+    .card-narrow { grid-column:span 4; }
+    .card-half   { grid-column:span 6; }
+
+    .card-visual {
+        height:220px;
+        overflow:hidden;
+        background:var(--black);
+        position:relative;
+    }
+    .card-visual img {
+        width:100%; height:100%;
+        object-fit:cover;
+        transition: transform .65s var(--ease), filter .4s;
+        filter:brightness(.85);
+    }
+    .project-card:hover .card-visual img {
+        transform:scale(1.06);
+        filter:brightness(1);
+    }
+    .card-viz {
+        width:100%; height:100%;
+        display:flex; align-items:center; justify-content:center;
+        font-family:'Bebas Neue', sans-serif;
+        font-size:5rem;
+        letter-spacing:.05em;
+    }
+    .viz-skc     { background:linear-gradient(135deg,#034694 0%,#021e42 100%); color:rgba(255,255,255,.12); }
+    .viz-artemis { background:linear-gradient(135deg,#080f1f 0%,#0c1832 100%); }
+    .viz-mother  { background:linear-gradient(135deg,#111 0%,#1a0a05 100%);    color:rgba(255,200,100,.09); }
+    .viz-vtopia  { background:linear-gradient(135deg,#050a10 0%,#012244 100%); color:rgba(100,180,255,.07); }
+    .viz-gos     { background:#0a0a14; }
+    .viz-soon    { background:linear-gradient(135deg,#0d1117 0%,#0d1117 100%); }
+
+    .card-overlay {
+        position:absolute; inset:0;
+        background:linear-gradient(to top, rgba(6,8,16,.9) 0%, transparent 52%);
+    }
+    .card-body { padding:1.5rem; }
+    .card-num {
+        font-family:'Space Mono', monospace;
+        font-size:.6rem;
+        color:var(--blue-mid);
+        letter-spacing:.18em;
+        margin-bottom:.45rem;
+    }
+    .card-title {
+        font-family:'Bebas Neue', sans-serif;
+        font-size:1.5rem;
+        letter-spacing:.04em;
+        margin-bottom:.4rem;
+        line-height:1.1;
+    }
+    .card-desc {
+        color:var(--grey);
+        font-size:.82rem;
+        line-height:1.65;
+        font-weight:300;
+        margin-bottom:1rem;
+    }
+    .card-tags { display:flex; flex-wrap:wrap; gap:.38rem; }
+    .card-tag {
+        padding:.18rem .55rem;
+        background:rgba(3,70,148,.18);
+        border: 1px solid rgba(3,70,148,.38);
+        border-radius:2px;
+        font-size:.67rem;
+        font-family:'Space Mono', monospace;
+        color:rgba(255,255,255,.58);
+    }
+    .card-arrow {
+        position:absolute; top:1rem; right:1rem;
+        width:30px; height:30px;
+        border: 1px solid var(--border);
+        border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:.7rem;
+        transition: background .25s, border-color .25s, transform .35s;
+    }
+    .project-card:hover .card-arrow {
+        background:var(--blue);
+        border-color:var(--blue);
+        transform:rotate(45deg);
+    }
+
+    /* coming-soon card */
+    .card-soon-inner {
+        height:100%;
+        display:flex; flex-direction:column;
+        align-items:center; justify-content:center;
+        padding:3rem 2rem; text-align:center;
+        min-height:340px;
+    }
+    .card-soon-badge {
+        font-family:'Space Mono', monospace;
+        font-size:.6rem;
+        letter-spacing:.22em;
+        color:rgba(255,255,255,.18);
+        border: 1px dashed rgba(255,255,255,.12);
+        padding:.3rem .9rem;
+        border-radius:2px;
+        margin-bottom:1rem;
+    }
+    .card-soon-title {
+        font-family:'Bebas Neue', sans-serif;
+        font-size:2.2rem;
+        color:rgba(255,255,255,.07);
+        letter-spacing:.08em;
+    }
+
+    /* ─── INTERESTS ──────────────────────────────────────── */
+    .interests-section {
+        background:var(--black);
+        border-top: 1px solid var(--border);
+    }
+    .interests-inner { max-width:1200px; margin:0 auto; }
+    .gallery-wrap { position:relative; }
+    .gallery-track {
+        display:flex; gap:1.25rem;
+        overflow-x:auto;
+        scroll-snap-type:x mandatory;
+        scrollbar-width:none;
+        padding-bottom:.5rem;
+    }
+    .gallery-track::-webkit-scrollbar { display:none; }
+    .interest-card {
+        flex:0 0 260px;
+        scroll-snap-align:start;
+        border-radius:var(--r);
+        overflow:hidden;
+        position:relative;
+        height:340px;
+        border: 1px solid var(--border);
+        transition: transform .45s var(--ease), box-shadow .45s;
+        cursor:none;
+    }
+    .interest-card:hover {
+        transform:scale(1.025);
+        box-shadow:0 16px 40px rgba(0,0,0,.4);
+    }
+    .interest-card img {
+        width:100%; height:100%;
+        object-fit:cover;
+        filter:brightness(.55) grayscale(15%);
+        transition: filter .45s;
+    }
+    .interest-card:hover img { filter:brightness(.78) grayscale(0); }
+    .interest-info {
+        position:absolute; bottom:0; left:0; right:0;
+        padding:1.5rem;
+        background:linear-gradient(to top, rgba(6,8,16,.95), transparent);
+    }
+    .interest-info h3 {
+        font-family:'Bebas Neue', sans-serif;
+        font-size:1.35rem; letter-spacing:.06em;
+    }
+    .interest-info p { font-size:.76rem; color:var(--grey); margin-top:.15rem; }
+    .gallery-arrows {
+        display:flex; gap:.75rem; margin-top:1.5rem; justify-content:flex-end;
+    }
+    .gallery-btn {
+        width:38px; height:38px;
+        border: 1px solid var(--border);
+        border-radius:50%;
+        background:none;
+        color:var(--white);
+        font-size:.88rem;
+        cursor:none;
+        transition: all .25s;
+    }
+    .gallery-btn:hover { background:var(--blue); border-color:var(--blue); }
+
+    /* ─── CONTACT ────────────────────────────────────────── */
+    .contact-section {
+        background:var(--off-black);
+        border-top: 1px solid var(--border);
+    }
+    .contact-inner {
+        max-width:960px; margin:0 auto;
+        display:grid; grid-template-columns:1fr 1.3fr; gap:5rem;
+        align-items:start;
+    }
+    .contact-detail {
+        display:flex; align-items:center; gap:1rem;
+        padding:1rem; margin-bottom:.7rem;
+        border: 1px solid var(--border);
+        border-radius:var(--r);
+        transition: border-color .25s, background .25s;
+    }
+    .contact-detail:hover { border-color:var(--blue); background:rgba(3,70,148,.05); }
+    .contact-detail i { color:var(--blue); font-size:1rem; min-width:20px; }
+    .contact-detail p { font-size:.83rem; color:var(--grey); }
+    .form-group { margin-bottom:1.2rem; }
+    .form-group label {
+        display:block;
+        font-size:.63rem; letter-spacing:.16em; text-transform:uppercase;
+        font-family:'Space Mono', monospace;
+        color:var(--grey); margin-bottom:.45rem;
+    }
+    .form-group input,
+    .form-group textarea {
+        width:100%;
+        background:var(--panel);
+        border: 1px solid var(--border);
+        border-radius:var(--r);
+        padding:.75rem 1rem;
+        color:var(--white);
+        font-family:'DM Sans', sans-serif;
+        font-size:.9rem;
+        transition: border-color .25s;
+        outline:none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus { border-color:var(--blue); }
+    .form-group textarea { height:130px; resize:vertical; }
+    .submit-btn {
+        width:100%; padding:.85rem;
+        background:var(--blue);
+        border: 1.5px solid var(--blue);
+        border-radius:var(--r);
+        color:var(--white);
+        font-family:'Space Mono', monospace;
+        font-size:.74rem; letter-spacing:.12em; text-transform:uppercase;
+        cursor:none;
+        transition: all .3s var(--ease);
+    }
+    .submit-btn:hover {
+        background:transparent;
+        box-shadow:0 0 32px var(--blue-glow);
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    .site-footer {
+        padding:2rem 3rem;
+        border-top: 1px solid var(--border);
+        display:flex; align-items:center; justify-content:space-between;
+        flex-wrap:wrap; gap:1rem;
+    }
+    .footer-copy {
+        font-family:'Space Mono', monospace;
+        font-size:.68rem; color:var(--grey); letter-spacing:.1em;
+    }
+    .footer-copy .accent { color:var(--blue); }
+    .social-links { display:flex; gap:1rem; }
+    .social-icon {
+        width:34px; height:34px;
+        border: 1px solid var(--border);
+        border-radius:50%;
+        display:flex; align-items:center; justify-content:center;
+        font-size:.82rem; color:var(--grey);
+        transition: all .25s;
+    }
+    .social-icon:hover { border-color:var(--blue); color:var(--blue); transform:translateY(-2px); }
+
+    /* ─── KEYFRAMES ──────────────────────────────────────── */
+    @keyframes fadeUp {
+        from { opacity:0; transform:translateY(28px); }
+        to   { opacity:1; transform:translateY(0); }
+    }
+    @keyframes fadeIn {
+        from { opacity:0; }
+        to   { opacity:1; }
+    }
+
+    /* ─── ARTEMIS CANVAS ─────────────────────────────────── */
+    .artemis-wrap { width:100%; height:100%; position:relative; }
+    #artemis-canvas { width:100%; height:100%; display:block; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width:960px) {
+        .hero {
+            grid-template-columns:1fr;
+            padding:0 2rem 5rem;
+            padding-top:80px;
+        }
+        .hero-image { display:none; }
+        .about-inner { grid-template-columns:1fr; gap:3rem; }
+        .about-image-wrap { max-width:280px; }
+        .card-wide,.card-narrow,.card-half { grid-column:span 12; }
+        .contact-inner { grid-template-columns:1fr; gap:3rem; }
+        .nav-links { display:none; }
+        .nav-hamburger { display:flex; }
+        .section { padding:6rem 2rem; }
+        .site-footer { padding:2rem; }
+    }
+    @media (max-width:480px) {
+        .section { padding:4.5rem 1.25rem; }
+        .site-header { padding:1rem 1.25rem; }
+        .hero { padding:0 1.25rem 4rem; padding-top:70px; }
+        .ticker-wrap { display:none; }
+        .hero-scroll { left:1.25rem; }
+    }
+    </style>
 </head>
-
 <body>
-    <header class="profile-header">
-        <div class="header-container">
-            <div class="logo-container">
-                <div class="profile-image">
-                    <img src="Assets/Images/IMG_7879copy.png" alt="Dami Popoola">
-                </div>
-                <div class="profile-info">
-                    <h1>Oluwadamilola Popoola</h1>
-                </div>
+
+<!-- ─── CURSOR ─────────────────────────────────────────── -->
+<div id="cursor-dot"></div>
+<div id="cursor-ring"></div>
+
+<!-- ─── HEADER ────────────────────────────────────────── -->
+<header class="site-header" id="site-header">
+    <div class="nav-logo">
+        <img src="Assets/Images/IMG_7879copy.png" alt="Dami" class="nav-logo-img">
+        <span class="nav-wordmark">BLUE<span class="accent">DAM</span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Work</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+    </button>
+</header>
+
+<!-- Mobile Drawer -->
+<nav class="nav-drawer" id="nav-drawer">
+    <ul>
+        <li><a href="#about"     onclick="closeDrawer()">About</a></li>
+        <li><a href="#skills"    onclick="closeDrawer()">Skills</a></li>
+        <li><a href="#projects"  onclick="closeDrawer()">Work</a></li>
+        <li><a href="#interests" onclick="closeDrawer()">Interests</a></li>
+        <li><a href="#contact"   onclick="closeDrawer()">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- ─── HERO ──────────────────────────────────────────── -->
+<section class="hero" id="home">
+    <div class="hero-grid"></div>
+    <div class="hero-spotlight"></div>
+
+    <!-- Left: text -->
+    <div class="hero-content" id="hero-content">
+        <p class="hero-kicker">Oluwadamilola Popoola &nbsp;·&nbsp; 2025</p>
+        <h1 class="hero-title">
+            <span class="line"><span class="line-inner">DESIGN <span class="accent">+</span></span></span>
+            <span class="line"><span class="line-inner"><span class="stroke">ANALYSIS</span></span></span>
+        </h1>
+        <p class="hero-desc">
+            Early-career professional bridging <strong>data science</strong>,
+            <strong>fan intelligence</strong>, and creative systems.
+            Driven by curiosity — building things that matter.
+        </p>
+        <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">View Work</a>
+            <a href="Assets/DSDamiPopoolaResume.pdf" class="btn btn-ghost" target="_blank">Resume ↗</a>
+        </div>
+    </div>
+
+    <!-- Right: portrait + dual-state -->
+    <div class="hero-image" id="hero-image">
+        <div class="portrait-wrap">
+            <div class="portrait-container" id="portrait-container">
+                <img src="Assets/Images/IMG_7879copy.png" alt="Dami Popoola" class="portrait-img">
+                <canvas id="portrait-canvas"></canvas>
+                <span class="data-label" data-pos="tl">ANALYTICAL</span>
+                <span class="data-label" data-pos="tr">CREATIVE</span>
+                <span class="data-label" data-pos="ml">DATA-DRIVEN</span>
+                <span class="data-label" data-pos="br">BUILDER</span>
             </div>
-            <div class="mobile-nav">
-                <div class="menu-toggle" onclick="toggleMobileMenu()">
-                    <div class="menu-icon">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </div>
-                </div>
-                <nav class="mobile-menu">
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="#contact">Contact</a></li>
-                        <!-- Add Interests Dropdown -->
-                        <li class="dropdown">
-                            <a href="#" class="dropbtn">Interests</a>
-                            <ul class="dropdown-content">
-                                <li><a href="interest pages /soccer.html">Soccer</a></li>
-                                <li><a href="interest pages /arts.html">Arts</a></li>
-                                <li><a href="interest pages /music.html">Music</a></li>
-                                <li><a href="interest pages /Data_Science.html">Data Science</a></li>
-                                <li><a href="interest pages /full_stack.html">Full Stack Dev</a></li>
-                                <!--li><a href="#web-development">Web Development</a></li-->
-                            </ul>
-                        </li>
-                    </ul>
-                </nav>
+            <div class="portrait-bottom-fade"></div>
+        </div>
+    </div>
+
+    <div class="hero-scroll">
+        <span class="hero-scroll-line"></span>
+        SCROLL
+    </div>
+</section>
+
+<!-- ─── SKILLS TICKER ─────────────────────────────────── -->
+<div class="ticker-wrap" aria-hidden="true">
+    <div class="ticker-track" id="ticker-track"></div>
+</div>
+
+<!-- ─── ABOUT ─────────────────────────────────────────── -->
+<section class="section about-section" id="about">
+    <div class="about-inner">
+        <div class="about-image-wrap reveal">
+            <img src="Assets/Images/IMG_7879copy.png" alt="Dami Popoola">
+        </div>
+        <div class="about-text reveal" style="transition-delay:.15s">
+            <p class="section-label">About Me</p>
+            <h2 class="section-title">I turn <span style="color:var(--blue)">data</span><br>into decisions.</h2>
+            <p>Hi, I'm <strong>Dami</strong> — a data scientist and designer with a strong background in transforming complex data into actionable insight. My journey is driven by curiosity and a desire to solve real-world problems at the intersection of analysis and creativity.</p>
+            <p>With experience in <strong>Python, Machine Learning, CRM analytics,</strong> and <strong>Web Development</strong>, I bridge the gap between raw data and people-facing products. Currently targeting a <strong>Fan Data Analyst</strong> role at Sporting KC, using sport as a lens to sharpen how we understand human behaviour.</p>
+            <div class="about-chips">
+                <span class="chip">Python</span>
+                <span class="chip">Tableau</span>
+                <span class="chip">SQL</span>
+                <span class="chip">Salesforce</span>
+                <span class="chip">Machine Learning</span>
+                <span class="chip">D3.js</span>
+                <span class="chip">React</span>
+                <span class="chip">TensorFlow</span>
             </div>
         </div>
-    </header>
-</body>
+    </div>
+</section>
 
+<!-- ─── SKILLS ────────────────────────────────────────── -->
+<section class="section skills-section" id="skills">
+    <div class="skills-inner">
+        <p class="section-label reveal">Tech Stack</p>
+        <h2 class="section-title reveal" style="transition-delay:.1s">Skills &<br>Technologies</h2>
+        <div id="tag-cloud"></div>
+    </div>
+</section>
 
-    <main>
-        <!-- Hero section -->
-        <section class="hero-section" id="home">
-            <div class="hero-content">
-                <h1 class="hero-title">DESIGN + </h1>
-                <h1 class="hero-title">ANALYSIS. </h1>
-                <p class="hero-description">Driven by curiosity and passion, 
-                    I am an early-career professional eager to harness the power of data science 
-                    to solve complex real-world challenges and shape the future.</p>
-            </div>
-            <div class="hero-image" role="img" aria-label="Creative workspace illustration">
-                <!-- Will be handled via CSS background or actual image -->
-            </div>
-        </section>
+<!-- ─── PROJECTS ──────────────────────────────────────── -->
+<section class="section projects-section" id="projects">
+    <div class="projects-inner">
+        <p class="section-label reveal">Selected Work</p>
+        <h2 class="section-title reveal" style="transition-delay:.1s">Current<br>Projects</h2>
 
-        <!-- About me section -->
-        <section class="about-me-section">
-            <div class="about-content">
-                <h2>About Me</h2>
-                <div class="about-grid">
-                    <div class="about-text">
-                        <p>Hi, I'm Dami, a passionate Data Scientist with coding and designing skills and a strong background in transforming complex data into actionable insights. My journey in technology is driven by curiosity and a desire to solve real-world problems.</p>
-                        <p>With expertise in Python, Machine Learning, and Web Development, I bridge the gap between data analysis and practical applications. My approach combines technical skills with creative problem-solving.</p>
-                        <a href="about.html">More about me</a>
-                    </div>
-                    <div class="about-image">
-                        <img src="Assets/Images/IMG_7879copy.png" alt="Dami Popoola">
+        <div class="projects-grid">
+
+            <!-- 01 SKC — WIDE -->
+            <a href="https://damipop7.github.io/skc-sentiment-dashboard/"
+               target="_blank" class="project-card card-wide reveal">
+                <div class="card-visual">
+                    <div class="card-viz viz-skc">SKC</div>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-num">01 &nbsp;/&nbsp; Fan Intelligence</p>
+                    <h3 class="card-title">SKC Social Listening Dashboard</h3>
+                    <p class="card-desc">Real-time YouTube sentiment pipeline for Sporting Kansas City — VADER scoring, Chart.js visualisations, deployed on GitHub Pages in SKC blue. Built to demonstrate direct business value to Ticket Sales and Corporate Partnerships.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">YouTube API v3</span>
+                        <span class="card-tag">Python</span>
+                        <span class="card-tag">VADER NLP</span>
+                        <span class="card-tag">Chart.js</span>
+                        <span class="card-tag">CRM Analytics</span>
                     </div>
                 </div>
-            </div>
-        </section>
+                <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+            </a>
 
-        <!-- Skills section with tag Cloud -->
-        <section id="skills" class="skills-section">
-            <h2>Skills & Technologies</h2>
-            <div id="tag-cloud"></div>
-        </section>
-
-        <!-- Interests section -->
-        <section id="interests" class="interests-section">
-            <div class="section-header">
-                <h2>Areas of Interest</h2>
-            </div>
-            <div class="gallery-container">
-                <div class="scroll-btn scroll-left" aria-label="Scroll left">
-                    <span>‹</span>
+            <!-- 02 ARTEMIS — NARROW -->
+            <div class="project-card card-narrow reveal" style="transition-delay:.1s">
+                <div class="card-visual artemis-wrap">
+                    <canvas id="artemis-canvas"></canvas>
+                    <div class="card-overlay"></div>
                 </div>
-                <div class="image-gallery">
-                    <div class="gallery-item">
-                        <div class="interest-card">
-                            <img src="Assets/Images/choong-deng-xiang--WXQm_NTK0U-unsplash.jpg" alt="Data Science">
-                            <div class="interest-content">
-                                <h3>Data Science</h3>
-                                <p>Transforming data into insights</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <div class="interest-card">
-                            <img src="Assets/Images/muha-ajjan-sL2BRR1cuvM-unsplash.jpg" alt="Full Stack Development">
-                            <div class="interest-content">
-                                <h3>Full Stack Dev</h3>
-                                <p>Building end-to-end solutions</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <div class="interest-card">
-                            <img src="Assets/Images/ben-hershey-QNduHVYW7fI-unsplash.jpg" alt="Soccer">
-                            <div class="interest-content">
-                                <h3>Soccer</h3>
-                                <p>The beautiful game</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <div class="interest-card">
-                            <img src="Assets/Images/simon-lee-hbFKxsIqclc-unsplash.jpg" alt="Arts">
-                            <div class="interest-content">
-                                <h3>Arts</h3>
-                                <p>Creative expression</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="gallery-item">
-                        <div class="interest-card">
-                            <img src="Assets/Images/greyson-joralemon-wfBXHhMG67o-unsplash.jpg" alt="Music">
-                            <div class="interest-content">
-                                <h3>Music</h3>
-                                <p>Melodies</p>
-                            </div>
-                        </div>
+                <div class="card-body">
+                    <p class="card-num">02 &nbsp;/&nbsp; Creative Code</p>
+                    <h3 class="card-title">Artemis II Visualizer</h3>
+                    <p class="card-desc">Marvel-style 3D mission visualisation. Physically-grounded orbital mechanics, Earth–Moon trajectory rendered in WebGL / Three.js.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Three.js</span>
+                        <span class="card-tag">WebGL</span>
+                        <span class="card-tag">HTML/CSS/JS</span>
                     </div>
                 </div>
-                <div class="scroll-btn scroll-right" aria-label="Scroll right">
-                    <span>›</span>
-                </div>
+                <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
             </div>
-        </section>
 
-        <!-- Projects section -->
-        <section class="soccer-projects">
-            <div class="container">
-                <h2>Previous Projects</h2>
-                <div class="projects-grid">
-                    <!-- Project Card 1 -->
-                    <a href="https://44351-w22.github.io/creative-game-quad-nations-studio-1/" target="_blank" style="text-decoration: none; color: inherit;">
-                        <div class="project-card">
-                            <div class="project-image">
-                                <img src="Assets/Images/go-sprite.png" alt="go-sprite">
-                            </div>
-                            <div class="project-content">
-                                <h3>Go-sprite</h3>
-                                <p>Small project 2D Video game</p>
-                                <div class="project-tags">
-                                    <span class="tag">Godot</span>
-                                    <span class="tag">C++</span>
-                                    <span class="tag">Game Development</span>
-                                </div>
-                            </div>
-                        </div>
-                    </a>
-                    <!-- Project Card 2 -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="../Assets/Images/soccer-prediction.jpg" alt="Predictive Modeling System">
-                        </div>
-                        <div class="project-content">
-                            <h3>Predictive Modeling System</h3>
-                            <p>AI-powered match outcome prediction using historical data and real-time analytics</p>
-                            <div class="project-tags">
-                                <span class="tag">TensorFlow</span>
-                                <span class="tag">Statistical Analysis</span>
-                                <span class="tag">Big Data</span>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Project Card 3 -->
-                    <div class="project-card">
-                        <div class="project-image">
-                            <img src="../Assets/Images/soccer-formation.jpg" alt="Team Formation Optimizer">
-                        </div>
-                        <div class="project-content">
-                            <h3>Team Formation Optimizer</h3>
-                            <p>Algorithm for optimal team formation based on player statistics and opponent analysis</p>
-                            <div class="project-tags">
-                                <span class="tag">Optimization</span>
-                                <span class="tag">Data Analysis</span>
-                                <span class="tag">Python</span>
-                            </div>
-                        </div>
+            <!-- 03 MOTHERLAND — NARROW -->
+            <div class="project-card card-narrow reveal" style="transition-delay:.05s">
+                <div class="card-visual">
+                    <div class="card-viz viz-mother" style="font-size:2.4rem;letter-spacing:.14em;">MOTHERLAND</div>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-num">03 &nbsp;/&nbsp; Design + Research</p>
+                    <h3 class="card-title">Motherland</h3>
+                    <p class="card-desc">Cultural identity, heritage data, and visual storytelling. Archival research meets data-driven narrative to surface underrepresented histories through interactive media.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Data Viz</span>
+                        <span class="card-tag">D3.js</span>
+                        <span class="card-tag">Narrative Design</span>
+                        <span class="card-tag">Research</span>
                     </div>
                 </div>
+                <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
             </div>
-        </section>
-         
 
-        <!-- Contact section -->
-        <section id="contact" class="contact-section-detailed">
-            <div class="contact-content">
-                <h2>Get In Touch</h2>
-                <div class="contact-grid">
-                    <div class="contact-form">
-                        <form id="contactForm">
-                            <div class="form-group">
-                                <label for="name">Name</label>
-                                <input type="text" id="name" name="name" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="email">Email</label>
-                                <input type="email" id="email" name="email" required>
-                            </div>
-                            <div class="form-group">
-                                <label for="message">Message</label>
-                                <textarea id="message" name="message" required></textarea>
-                            </div>
-                            <button type="submit" class="submit-btn">Send Message</button>
-                        </form>
-                    </div>
-                    <div class="contact-info">
-                        <div class="contact-detail">
-                            <i class="fas fa-envelope"></i>
-                            <div>
-                                <h3>Email</h3>
-                                <p>damipop7@gmail.com</p>
-                            </div>
-                        </div>
-                        <div class="contact-detail">
-                            <i class="fas fa-phone"></i>
-                            <div>
-                                <h3>Phone</h3>
-                                <p>+1 (660) 528-0976</p>
-                            </div>
-                        </div>
+            <!-- 04 VTOPIA — WIDE -->
+            <div class="project-card card-wide reveal" style="transition-delay:.1s">
+                <div class="card-visual">
+                    <div class="card-viz viz-vtopia" style="font-size:4rem;letter-spacing:.1em;">VTOPIA</div>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-num">04 &nbsp;/&nbsp; World-Building</p>
+                    <h3 class="card-title">Vtopia</h3>
+                    <p class="card-desc">A speculative world-building project fusing creative writing, UI design, and generative systems. Building the infrastructure and visual language of an imagined digital society.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Creative Direction</span>
+                        <span class="card-tag">UI Design</span>
+                        <span class="card-tag">Generative</span>
                     </div>
                 </div>
+                <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
             </div>
-        </section>
-    </main>
 
-    <!-- Footer section -->
-    <footer class="footer">
-        <div class="footer-content">
-            <p class="copyright"> BLUEDAM 2025</p>
-            <div class="social-links">
-                <a href="https://github.com/damipop7" target="_blank" class="social-icon">
-                    <i class="fab fa-github"></i>
-                </a>
-                <a href="https://www.linkedin.com/in/damipopoola/" target="_blank" class="social-icon">
-                    <i class="fab fa-linkedin"></i>
-                </a>
-                <a href="https://twitter.com/your_twitter_handle" target="_blank" class="social-icon">
-                    <i class="fab fa-twitter"></i>
-                </a>
+            <!-- 05 GO-SPRITE — HALF -->
+            <a href="https://44351-w22.github.io/creative-game-quad-nations-studio-1/"
+               target="_blank" class="project-card card-half reveal" style="transition-delay:.05s">
+                <div class="card-visual viz-gos">
+                    <img src="Assets/Images/go-sprite.png" alt="Go-Sprite"
+                         style="object-fit:contain;padding:1.25rem;height:100%;width:100%;">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-num">05 &nbsp;/&nbsp; Game Dev</p>
+                    <h3 class="card-title">Go-Sprite</h3>
+                    <p class="card-desc">2D video game built in Godot with C++. A tight game design project exploring player mechanics and procedural elements.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Godot</span>
+                        <span class="card-tag">C++</span>
+                        <span class="card-tag">Game Design</span>
+                    </div>
+                </div>
+                <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
+            </a>
+
+            <!-- COMING SOON — HALF -->
+            <div class="project-card card-half reveal" style="transition-delay:.12s;">
+                <div class="card-visual viz-soon">
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-soon-inner">
+                    <span class="card-soon-badge">COMING SOON</span>
+                    <p class="card-soon-title">Next Project</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- ─── INTERESTS ─────────────────────────────────────── -->
+<section class="section interests-section" id="interests">
+    <div class="interests-inner">
+        <p class="section-label reveal">Beyond the Work</p>
+        <h2 class="section-title reveal" style="transition-delay:.1s">Areas of<br>Interest</h2>
+        <div class="gallery-wrap reveal" style="transition-delay:.2s">
+            <div class="gallery-track" id="gallery-track">
+                <div class="interest-card">
+                    <img src="Assets/Images/choong-deng-xiang--WXQm_NTK0U-unsplash.jpg" alt="Data Science">
+                    <div class="interest-info"><h3>Data Science</h3><p>Transforming data into decisions</p></div>
+                </div>
+                <div class="interest-card">
+                    <img src="Assets/Images/muha-ajjan-sL2BRR1cuvM-unsplash.jpg" alt="Full Stack Dev">
+                    <div class="interest-info"><h3>Full Stack Dev</h3><p>Building end-to-end systems</p></div>
+                </div>
+                <div class="interest-card">
+                    <img src="Assets/Images/ben-hershey-QNduHVYW7fI-unsplash.jpg" alt="Soccer">
+                    <div class="interest-info"><h3>Soccer</h3><p>The beautiful game</p></div>
+                </div>
+                <div class="interest-card">
+                    <img src="Assets/Images/simon-lee-hbFKxsIqclc-unsplash.jpg" alt="Arts">
+                    <div class="interest-info"><h3>Arts</h3><p>Creative expression</p></div>
+                </div>
+                <div class="interest-card">
+                    <img src="Assets/Images/greyson-joralemon-wfBXHhMG67o-unsplash.jpg" alt="Music">
+                    <div class="interest-info"><h3>Music</h3><p>Melodies that move</p></div>
+                </div>
+            </div>
+            <div class="gallery-arrows">
+                <button class="gallery-btn" id="gal-left" aria-label="Scroll left">&#8249;</button>
+                <button class="gallery-btn" id="gal-right" aria-label="Scroll right">&#8250;</button>
             </div>
         </div>
-    </footer>
+    </div>
+</section>
 
-    <script src="https://d3js.org/d3.v6.min.js"></script>
-    <script src="script.js"></script>
+<!-- ─── CONTACT ───────────────────────────────────────── -->
+<section class="section contact-section" id="contact">
+    <div class="contact-inner">
+        <div class="reveal">
+            <p class="section-label">Get In Touch</p>
+            <h2 class="section-title">Let's<br><span style="color:var(--blue)">Talk.</span></h2>
+            <div class="contact-detail">
+                <i class="fas fa-envelope"></i>
+                <div><p>damipop7@gmail.com</p></div>
+            </div>
+            <div class="contact-detail">
+                <i class="fab fa-linkedin"></i>
+                <div><p>linkedin.com/in/damipopoola</p></div>
+            </div>
+            <div class="contact-detail">
+                <i class="fab fa-github"></i>
+                <div><p>github.com/damipop7</p></div>
+            </div>
+        </div>
+        <div class="reveal" style="transition-delay:.15s">
+            <form id="contactForm">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" required></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- ─── FOOTER ────────────────────────────────────────── -->
+<footer class="site-footer">
+    <p class="footer-copy"><span class="accent">BLUE</span>DAM &nbsp;·&nbsp; &copy; 2025</p>
+    <div class="social-links">
+        <a href="https://github.com/damipop7" target="_blank" class="social-icon" aria-label="GitHub">
+            <i class="fab fa-github"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/damipopoola/" target="_blank" class="social-icon" aria-label="LinkedIn">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://twitter.com/" target="_blank" class="social-icon" aria-label="Twitter">
+            <i class="fab fa-twitter"></i>
+        </a>
+    </div>
+</footer>
+
+<!-- ─── SCRIPTS ───────────────────────────────────────── -->
+<script>
+/* ── CURSOR ────────────────────────────────────────────── */
+const $dot  = document.getElementById('cursor-dot');
+const $ring = document.getElementById('cursor-ring');
+let mx=0, my=0, rx=0, ry=0;
+
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function rafLoop(){
+    rx += (mx-rx)*0.12; ry += (my-ry)*0.12;
+    $dot.style.cssText  = `left:${mx}px;top:${my}px`;
+    $ring.style.cssText = `left:${rx}px;top:${ry}px`;
+    requestAnimationFrame(rafLoop);
+})();
+
+document.querySelectorAll('a,button,.chip,.tag-cloud-item,.interest-card,.project-card').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>document.body.classList.add('cursor-hover'));
+    el.addEventListener('mouseleave', ()=>document.body.classList.remove('cursor-hover'));
+});
+
+/* ── HEADER SCROLL ─────────────────────────────────────── */
+const $header = document.getElementById('site-header');
+window.addEventListener('scroll', ()=>{
+    $header.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+/* ── HAMBURGER / DRAWER ────────────────────────────────── */
+const $ham    = document.getElementById('hamburger');
+const $drawer = document.getElementById('nav-drawer');
+$ham.addEventListener('click', ()=>{
+    $ham.classList.toggle('open');
+    $drawer.classList.toggle('open');
+});
+function closeDrawer(){
+    $ham.classList.remove('open');
+    $drawer.classList.remove('open');
+}
+document.addEventListener('click', e=>{
+    if(!$drawer.contains(e.target)&&!$ham.contains(e.target)) closeDrawer();
+});
+
+/* ── SCROLL REVEAL ─────────────────────────────────────── */
+const $reveals = document.querySelectorAll('.reveal');
+const revealIO = new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('visible'); revealIO.unobserve(e.target); }
+    });
+},{threshold:.1});
+$reveals.forEach(el=>revealIO.observe(el));
+
+/* ── SKILLS TICKER ─────────────────────────────────────── */
+const tickerSkills = [
+    'Python','Machine Learning','Data Science','JavaScript',
+    'React','SQL','Tableau','D3.js','TensorFlow','VADER NLP',
+    'Salesforce','Power BI','scikit-learn','Pandas','NumPy',
+    'Docker','Azure','Three.js','WebGL','Godot','C++'
+];
+const $ticker = document.getElementById('ticker-track');
+const doubled = [...tickerSkills,...tickerSkills];
+doubled.forEach(s=>{
+    const el = document.createElement('span');
+    el.className = 'ticker-item';
+    el.innerHTML = `<span class="ticker-dot"></span>${s}`;
+    $ticker.appendChild(el);
+});
+
+/* ── TAG CLOUD ─────────────────────────────────────────── */
+const skills = [
+    {text:'Python',w:50},{text:'Machine Learning',w:45},{text:'Data Science',w:42},
+    {text:'JavaScript',w:40},{text:'Tableau',w:38},{text:'Pandas',w:36},
+    {text:'SQL',w:35},{text:'React',w:35},{text:'Salesforce',w:34},
+    {text:'NumPy',w:34},{text:'scikit-learn',w:33},{text:'TensorFlow',w:32},
+    {text:'D3.js',w:30},{text:'Power BI',w:30},{text:'NLP',w:28},
+    {text:'Git',w:28},{text:'HTML/CSS',w:26},{text:'Docker',w:26},
+    {text:'Azure',w:24},{text:'Three.js',w:22},{text:'VADER',w:22},{text:'WebGL',w:18}
+];
+const $cloud = document.getElementById('tag-cloud');
+skills.forEach(s=>{
+    const el = document.createElement('span');
+    el.className = 'tag-cloud-item';
+    el.textContent = s.text;
+    el.style.fontSize = (0.74+(s.w/50)*0.6)+'em';
+    $cloud.appendChild(el);
+});
+
+/* ── GALLERY ARROWS ────────────────────────────────────── */
+const $track = document.getElementById('gallery-track');
+document.getElementById('gal-left').addEventListener('click',
+    ()=>$track.scrollBy({left:-280,behavior:'smooth'}));
+document.getElementById('gal-right').addEventListener('click',
+    ()=>$track.scrollBy({left:280,behavior:'smooth'}));
+
+/* ── CONTACT FORM → WHATSAPP ───────────────────────────── */
+document.getElementById('contactForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    const n   = document.getElementById('name').value;
+    const em  = document.getElementById('email').value;
+    const msg = document.getElementById('message').value;
+    const txt = `Name: ${n}\nEmail: ${em}\nMessage: ${msg}`;
+    window.open(`https://wa.me/16605280976?text=${encodeURIComponent(txt)}`,'_blank');
+    this.reset();
+});
+
+/* ── PORTRAIT DUAL-STATE ───────────────────────────────── */
+(function(){
+    const container = document.getElementById('portrait-container');
+    const canvas    = document.getElementById('portrait-canvas');
+    if(!container||!canvas) return;
+    const ctx = canvas.getContext('2d');
+
+    let nodes=[], raf=null, running=false, t=0;
+
+    function resize(){
+        canvas.width  = container.offsetWidth;
+        canvas.height = container.offsetHeight;
+        nodes = Array.from({length:30},()=>({
+            x: Math.random()*canvas.width,
+            y: Math.random()*canvas.height,
+            vx: (Math.random()-.5)*0.55,
+            vy: (Math.random()-.5)*0.55,
+            r:  Math.random()*1.6+0.8
+        }));
+    }
+
+    function frame(){
+        const W=canvas.width, H=canvas.height;
+        ctx.clearRect(0,0,W,H);
+
+        /* scanlines */
+        for(let y=0;y<H;y+=5){
+            ctx.fillStyle=`rgba(3,70,148,${0.035+0.018*Math.sin(y*.04+t*.6)})`;
+            ctx.fillRect(0,y,W,1);
+        }
+
+        /* move nodes */
+        nodes.forEach(n=>{
+            n.x+=n.vx; n.y+=n.vy;
+            if(n.x<0||n.x>W) n.vx*=-1;
+            if(n.y<0||n.y>H) n.vy*=-1;
+        });
+
+        /* edges */
+        for(let i=0;i<nodes.length;i++){
+            for(let j=i+1;j<nodes.length;j++){
+                const dx=nodes[i].x-nodes[j].x, dy=nodes[i].y-nodes[j].y;
+                const d=Math.sqrt(dx*dx+dy*dy);
+                if(d<95){
+                    ctx.beginPath();
+                    ctx.moveTo(nodes[i].x,nodes[i].y);
+                    ctx.lineTo(nodes[j].x,nodes[j].y);
+                    ctx.strokeStyle=`rgba(3,70,148,${(1-d/95)*0.38})`;
+                    ctx.lineWidth=0.8;
+                    ctx.stroke();
+                }
+            }
+        }
+
+        /* nodes */
+        nodes.forEach(n=>{
+            ctx.beginPath();
+            ctx.arc(n.x,n.y,n.r,0,Math.PI*2);
+            ctx.fillStyle='rgba(45,125,210,0.75)';
+            ctx.fill();
+        });
+
+        t+=0.016;
+        raf=requestAnimationFrame(frame);
+    }
+
+    function start(){ if(!running){ running=true; frame(); } }
+    function stop(){
+        running=false;
+        if(raf) cancelAnimationFrame(raf);
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+    }
+
+    container.addEventListener('mouseenter',()=>{ container.classList.add('data-mode'); start(); });
+    container.addEventListener('mouseleave',()=>{ container.classList.remove('data-mode'); stop(); });
+    container.addEventListener('touchstart',e=>{
+        e.preventDefault();
+        const active=container.classList.toggle('data-mode');
+        active ? start() : stop();
+    },{passive:false});
+
+    new ResizeObserver(resize).observe(container);
+    resize();
+})();
+
+/* ── ARTEMIS CANVAS ────────────────────────────────────── */
+(function(){
+    const canvas=document.getElementById('artemis-canvas');
+    if(!canvas) return;
+    const ctx=canvas.getContext('2d');
+
+    function resize(){ canvas.width=canvas.offsetWidth; canvas.height=canvas.offsetHeight; }
+    resize();
+    new ResizeObserver(resize).observe(canvas);
+
+    let t=0;
+    function draw(){
+        const W=canvas.width,H=canvas.height;
+        ctx.clearRect(0,0,W,H);
+        ctx.fillStyle='#07101e'; ctx.fillRect(0,0,W,H);
+
+        /* stars */
+        for(let i=0;i<65;i++){
+            const sx=(i*73.1)%W,sy=(i*47.7)%H;
+            ctx.beginPath();
+            ctx.arc(sx,sy,.7,0,Math.PI*2);
+            ctx.fillStyle=`rgba(255,255,255,${.25+.35*Math.sin(t*.5+i)})`;
+            ctx.fill();
+        }
+        const cx=W*.38,cy=H*.52;
+        /* Earth */
+        const gE=ctx.createRadialGradient(cx,cy,0,cx,cy,H*.22);
+        gE.addColorStop(0,'#1a4b8c'); gE.addColorStop(1,'#034694');
+        ctx.beginPath(); ctx.arc(cx,cy,H*.22,0,Math.PI*2);
+        ctx.fillStyle=gE; ctx.fill();
+        /* Earth glow */
+        const eg=ctx.createRadialGradient(cx,cy,H*.22,cx,cy,H*.32);
+        eg.addColorStop(0,'rgba(3,70,148,.3)'); eg.addColorStop(1,'transparent');
+        ctx.beginPath(); ctx.arc(cx,cy,H*.32,0,Math.PI*2);
+        ctx.fillStyle=eg; ctx.fill();
+        /* Moon */
+        const mDist=W*.32;
+        const mA=t*.4;
+        const mx=cx+Math.cos(mA)*mDist, my=cy+Math.sin(mA)*mDist*.3;
+        ctx.beginPath(); ctx.arc(mx,my,H*.08,0,Math.PI*2);
+        ctx.fillStyle='#c8c8d0'; ctx.fill();
+        /* trajectory */
+        ctx.save();
+        ctx.strokeStyle='rgba(3,150,255,.28)'; ctx.lineWidth=1;
+        ctx.setLineDash([4,6]);
+        ctx.beginPath(); ctx.ellipse(cx,cy,mDist,mDist*.3,0,0,Math.PI*2);
+        ctx.stroke(); ctx.restore();
+        /* spacecraft */
+        const sA=t*.4+Math.PI*.2;
+        const sx=cx+Math.cos(sA)*mDist, sy=cy+Math.sin(sA)*mDist*.3;
+        ctx.beginPath(); ctx.arc(sx,sy,2.5,0,Math.PI*2);
+        ctx.fillStyle='#fff'; ctx.fill();
+        const sg=ctx.createRadialGradient(sx,sy,0,sx,sy,10);
+        sg.addColorStop(0,'rgba(100,200,255,.6)'); sg.addColorStop(1,'transparent');
+        ctx.beginPath(); ctx.arc(sx,sy,10,0,Math.PI*2);
+        ctx.fillStyle=sg; ctx.fill();
+
+        t+=.008;
+        requestAnimationFrame(draw);
+    }
+    draw();
+})();
+
+/* ── HERO SCROLL PARALLAX ──────────────────────────────── */
+(function(){
+    const $grid    = document.querySelector('.hero-grid');
+    const $spot    = document.querySelector('.hero-spotlight');
+    const $content = document.getElementById('hero-content');
+    const $img     = document.getElementById('hero-image');
+
+    function onScroll(){
+        const sy=window.scrollY;
+        const vh=window.innerHeight;
+        if(sy>vh) return;
+        const p=sy/vh;
+
+        if($grid)    $grid.style.transform = `translateY(${sy*.38}px)`;
+        if($spot)    $spot.style.opacity   = 1-p*1.3;
+        if($content){
+            $content.style.transform = `translateY(${sy*.18}px)`;
+            $content.style.opacity   = 1-p*1.6;
+        }
+        if($img) $img.style.transform = `translateY(${sy*-.08}px)`;
+    }
+    window.addEventListener('scroll', onScroll, {passive:true});
+})();
+</script>
 </body>
 </html>
