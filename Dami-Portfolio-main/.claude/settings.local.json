@@ -1,9 +1,0 @@
-{
-  "permissions": {
-    "allow": [
-      "Read(//c/Dev/Dami-Portfolio/**)",
-      "Read(//c/Dev/Dami-Portfolio/Assets/**)",
-      "Bash(git add *)"
-    ]
-  }
-}
