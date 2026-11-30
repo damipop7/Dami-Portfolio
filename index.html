@@ -577,6 +577,7 @@
         border-color: rgba(3,70,148,.55);
         box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 48px var(--blue-glow);
     }
+    .card-full   { grid-column:span 12; }
     .card-wide   { grid-column:span 8; }
     .card-narrow { grid-column:span 4; }
     .card-half   { grid-column:span 6; }
@@ -597,6 +598,21 @@
         transform:scale(1.06);
         filter:brightness(1);
     }
+
+    /* ── EXPERIENCE ─────────────────────────────────────── */
+    .experience-section { background:var(--black); }
+    .experience-inner { max-width:1100px; margin:0 auto; }
+    .exp-list { margin-top:2.5rem; border-top:1px solid var(--border); }
+    .exp-item { display:grid; grid-template-columns:200px 1fr; gap:2rem; padding:1.75rem 0; border-bottom:1px solid var(--border); }
+    .exp-when { font-size:.78rem; letter-spacing:.12em; text-transform:uppercase; color:rgba(255,255,255,.45); padding-top:.3rem; }
+    .exp-role { font-size:1.15rem; font-weight:700; color:var(--white); margin:0 0 .2rem; }
+    .exp-org { font-size:.9rem; color:var(--blue-light); margin:0 0 .75rem; }
+    .exp-points { margin:0; padding-left:1.1rem; color:rgba(255,255,255,.72); font-size:.92rem; line-height:1.65; }
+    .exp-points li { margin-bottom:.35rem; }
+    .exp-tags { display:flex; flex-wrap:wrap; gap:.4rem; margin-top:.8rem; }
+    .exp-tag { font-size:.7rem; letter-spacing:.06em; padding:.25rem .6rem; border:1px solid var(--border); border-radius:999px; color:rgba(255,255,255,.6); }
+    .card-shot { object-position: top center; }
+    .viz-soccertact { background:radial-gradient(circle at 30% 40%,#0b6b3a 0%,#063d22 55%,#03170d 100%); color:rgba(255,255,255,.14); font-size:3.4rem; letter-spacing:.12em; }
     .card-viz {
         width:100%; height:100%;
         display:flex; align-items:center; justify-content:center;
@@ -855,7 +871,8 @@
         .hero-image { display:none; }
         .about-inner { grid-template-columns:1fr; gap:3rem; }
         .about-image-wrap { max-width:280px; }
-        .card-wide,.card-narrow,.card-half { grid-column:span 12; }
+        .card-full,.card-wide,.card-narrow,.card-half { grid-column:span 12; }
+        .exp-item { grid-template-columns:1fr; gap:.35rem; }
         .contact-inner { grid-template-columns:1fr; gap:3rem; }
         .nav-links { display:none; }
         .nav-hamburger { display:flex; }
@@ -885,6 +902,7 @@
     </div>
     <ul class="nav-links">
         <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#projects">Work</a></li>
         <li><a href="#interests">Interests</a></li>
@@ -902,6 +920,7 @@
         <li><a href="#skills"    onclick="closeDrawer()">Skills</a></li>
         <li><a href="#projects"  onclick="closeDrawer()">Work</a></li>
         <li><a href="#interests" onclick="closeDrawer()">Interests</a></li>
+        <li><a href="#experience" onclick="closeDrawer()">Experience</a></li>
         <li><a href="#contact"   onclick="closeDrawer()">Contact</a></li>
     </ul>
 </nav>
@@ -913,15 +932,15 @@
 
     <!-- Left: text -->
     <div class="hero-content" id="hero-content">
-        <p class="hero-kicker">Oluwadamilola Popoola &nbsp;·&nbsp; 2025</p>
+        <p class="hero-kicker">Oluwadamilola Popoola &nbsp;·&nbsp; Kansas City &nbsp;·&nbsp; 2026</p>
         <h1 class="hero-title">
             <span class="line"><span class="line-inner">DESIGN <span class="accent">+</span></span></span>
             <span class="line"><span class="line-inner"><span class="stroke">ANALYSIS</span></span></span>
         </h1>
         <p class="hero-desc">
-            Early-career professional bridging <strong>data science</strong>,
-            <strong>fan intelligence</strong>, and creative systems.
-            Driven by curiosity — building things that matter.
+            Data analyst and builder. I connect <strong>APIs, pipelines and CRM data</strong>
+            to the <strong>dashboards and automations</strong> people use to decide —
+            most recently on the BI team at an <strong>NWSL championship club</strong>.
         </p>
         <div class="hero-cta">
             <a href="#projects" class="btn btn-primary">View Work</a>
@@ -964,21 +983,96 @@
         <div class="about-text reveal" style="transition-delay:.15s">
             <p class="section-label">About Me</p>
             <h2 class="section-title">I turn <span style="color:var(--blue)">data</span><br>into decisions.</h2>
-            <p>Hi, I'm <strong>Dami</strong> — a data scientist and designer with a strong background in transforming complex data into actionable insight. My journey is driven by curiosity and a desire to solve real-world problems at the intersection of analysis and creativity.</p>
-            <p>With experience in <strong>Python, Machine Learning, CRM analytics,</strong> and <strong>Web Development</strong>, I bridge the gap between raw data and people-facing products. Currently targeting a <strong>Fan Data Analyst</strong> role at Sporting KC, using sport as a lens to sharpen how we understand human behaviour.</p>
+            <p>Hi, I'm <strong>Dami</strong> — a data analyst and developer based in Kansas City with an <strong>M.S. in Applied Computer Science</strong> from Northwest Missouri State. I build the whole path from raw data to a decision: API ingestion, pipelines, data models, dashboards, and the write-up that explains what it means.</p>
+            <p>Most recently I was an <strong>API Integration Analyst on the Business Intelligence team at the Kansas City Current</strong> (NWSL), working across Azure Data Factory, SQL Server, Microsoft Dynamics 365, Power Automate, Power Apps and Power BI. Before that I built Snowflake pipelines and Tableau dashboards at a marketing agency. I'm looking for data analyst, BI and analytics engineering roles — and soccer is where I want to take it long term.</p>
             <div class="about-chips">
-                <span class="chip">Python</span>
-                <span class="chip">Tableau</span>
                 <span class="chip">SQL</span>
-                <span class="chip">Salesforce</span>
+                <span class="chip">Python</span>
+                <span class="chip">Power BI</span>
+                <span class="chip">Tableau</span>
+                <span class="chip">Azure Data Factory</span>
+                <span class="chip">Dynamics 365</span>
+                <span class="chip">Power Automate</span>
+                <span class="chip">Snowflake</span>
                 <span class="chip">Machine Learning</span>
-                <span class="chip">D3.js</span>
-                <span class="chip">React</span>
-                <span class="chip">TensorFlow</span>
             </div>
             <div style="margin-top:2.25rem;">
                 <a href="about.html" class="btn btn-ghost">More About Me ↗</a>
             </div>
+        </div>
+    </div>
+</section>
+
+<!-- ─── EXPERIENCE ────────────────────────────────────── -->
+<section class="section experience-section" id="experience">
+    <div class="experience-inner">
+        <p class="section-label reveal">Experience</p>
+        <h2 class="section-title reveal" style="transition-delay:.1s">Where I've<br>Built Things</h2>
+        <div class="exp-list">
+
+            <div class="exp-item reveal">
+                <div class="exp-when">Jun – Nov 2026</div>
+                <div>
+                    <h3 class="exp-role">API Integration Analyst</h3>
+                    <p class="exp-org">Kansas City Current (NWSL) · Business Intelligence · Kansas City, MO</p>
+                    <ul class="exp-points">
+                        <li>Built and maintained Azure Data Factory pipelines pulling Square and RetailCloud point-of-sale data into SQL Server; remapped schemas after vendor API changes and traced and backfilled missed runs (44 retail data updates).</li>
+                        <li>Built an end-to-end pipeline for wearable training-sensor data: ingestion to Azure storage and SQL Server, dataflows and a daily trigger.</li>
+                        <li>Automated the Corporate Partnerships inquiry form into Microsoft Dynamics 365 with Power Automate (Leads, Contacts, Accounts, Opportunities, duplicate checks), and built point-based season-ticket waitlists with Power Apps.</li>
+                        <li>Created targeted Dynamics 365 marketing lists for events, first-time ticket holders and watch parties; built a Power BI sales dashboard; documented every pipeline and flow.</li>
+                    </ul>
+                    <div class="exp-tags"><span class="exp-tag">Azure Data Factory</span><span class="exp-tag">SQL Server</span><span class="exp-tag">Dynamics 365</span><span class="exp-tag">Power Automate</span><span class="exp-tag">Power Apps</span><span class="exp-tag">Power BI</span><span class="exp-tag">Postman</span></div>
+                </div>
+            </div>
+
+            <div class="exp-item reveal">
+                <div class="exp-when">Jan – Dec 2025</div>
+                <div>
+                    <h3 class="exp-role">CIT Graduate Assistant</h3>
+                    <p class="exp-org">Northwest Missouri State University · Maryville, MO</p>
+                    <ul class="exp-points">
+                        <li>Developed SQL databases and automated Power BI dashboards to monitor academic performance and engagement KPIs.</li>
+                        <li>Built Python automation scripts that reduced manual processing by 60%; taught technical workshops to 120+ students.</li>
+                    </ul>
+                    <div class="exp-tags"><span class="exp-tag">SQL</span><span class="exp-tag">Power BI</span><span class="exp-tag">Python</span></div>
+                </div>
+            </div>
+
+            <div class="exp-item reveal">
+                <div class="exp-when">May – Aug 2025</div>
+                <div>
+                    <h3 class="exp-role">Data Science Graduate Intern</h3>
+                    <p class="exp-org">Meyocks (marketing agency) · West Des Moines, IA</p>
+                    <ul class="exp-points">
+                        <li>Automated pipelines from the Fivetran API to Snowflake with AWS Lambda; unified 35+ campaign datasets into one data model.</li>
+                        <li>Built Tableau dashboards for campaign performance that cut reporting time by 50%.</li>
+                    </ul>
+                    <div class="exp-tags"><span class="exp-tag">Snowflake</span><span class="exp-tag">Fivetran</span><span class="exp-tag">AWS Lambda</span><span class="exp-tag">Tableau</span></div>
+                </div>
+            </div>
+
+            <div class="exp-item reveal">
+                <div class="exp-when">May 2025 – Present</div>
+                <div>
+                    <h3 class="exp-role">Youth Soccer Coach</h3>
+                    <p class="exp-org">Sporting Kansas City · USSF Grassroots licensed</p>
+                    <ul class="exp-points">
+                        <li>Deliver structured training for players ages 5–14 using the club's youth development curriculum.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="exp-item reveal">
+                <div class="exp-when">Jan – Aug 2021</div>
+                <div>
+                    <h3 class="exp-role">Data Scientist / Programming Analyst Intern</h3>
+                    <p class="exp-org">Nikhsha Digital LLC · Austin, TX</p>
+                    <ul class="exp-points">
+                        <li>Built ETL workflows in Python and SQL, user-behavior and campaign dashboards, and Google Analytics / Search Console API integrations.</li>
+                    </ul>
+                </div>
+            </div>
+
         </div>
     </div>
 </section>
@@ -998,21 +1092,42 @@
 <section class="section projects-section" id="projects">
     <div class="projects-inner">
         <p class="section-label reveal">Selected Work</p>
-        <h2 class="section-title reveal" style="transition-delay:.1s">Current<br>Projects</h2>
+        <h2 class="section-title reveal" style="transition-delay:.1s">Selected<br>Projects</h2>
 
         <div class="projects-grid">
+
+            <!-- 00 SOCCERTACT — FULL -->
+            <div class="project-card card-full reveal">
+                <div class="card-visual">
+                    <div class="card-viz viz-soccertact">SOCCERTACT</div>
+                    <div class="card-overlay"></div>
+                </div>
+                <div class="card-body">
+                    <p class="card-num">01 &nbsp;/&nbsp; Soccer Analytics · In development</p>
+                    <h3 class="card-title">SOCCERTACT</h3>
+                    <p class="card-desc">A coaching decision-support platform for pre-match opponent analysis. It simulates full matches with player behaviour models, scores tactics (expected threat, pitch control, action value), profiles how an opponent plays from tracking data, and turns broadcast video into player positions — so a coach can test "what happens if we set up this way against them" before kickoff.</p>
+                    <div class="card-tags">
+                        <span class="card-tag">Python</span>
+                        <span class="card-tag">Match Simulation</span>
+                        <span class="card-tag">Tracking Data</span>
+                        <span class="card-tag">Computer Vision</span>
+                        <span class="card-tag">StatsBomb Open Data</span>
+                        <span class="card-tag">Unity</span>
+                    </div>
+                </div>
+            </div>
 
             <!-- 01 SKC — WIDE -->
             <a href="https://damipop7.github.io/skc-sentiment-dashboard/"
                target="_blank" class="project-card card-wide reveal">
                 <div class="card-visual">
-                    <div class="card-viz viz-skc">SKC</div>
+                    <img src="Assets/Images/projects/skc-dashboard.jpg" alt="SKC Fan Sentiment dashboard screenshot" class="card-shot" loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
-                    <p class="card-num">01 &nbsp;/&nbsp; Fan Intelligence</p>
+                    <p class="card-num">02 &nbsp;/&nbsp; Fan Intelligence</p>
                     <h3 class="card-title">SKC Social Listening Dashboard</h3>
-                    <p class="card-desc">Real-time YouTube sentiment pipeline for Sporting Kansas City — VADER scoring, Chart.js visualisations, deployed on GitHub Pages in SKC blue. Built to demonstrate direct business value to Ticket Sales and Corporate Partnerships.</p>
+                    <p class="card-desc">Social listening for Sporting Kansas City: pulled comments from 25 club YouTube videos, scored sentiment with VADER NLP and built a Chart.js dashboard for front-office staff — breakdowns by video, score distribution and fan-data insights (e.g. win and keeper highlights average +0.87 sentiment; behind-the-scenes content beats press conferences).</p>
                     <div class="card-tags">
                         <span class="card-tag">YouTube API v3</span>
                         <span class="card-tag">Python</span>
@@ -1031,7 +1146,7 @@
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
-                    <p class="card-num">02 &nbsp;/&nbsp; Creative Code</p>
+                    <p class="card-num">03 &nbsp;/&nbsp; Creative Code</p>
                     <h3 class="card-title">Artemis II Visualizer</h3>
                     <p class="card-desc">Marvel-style 3D mission visualisation. Physically-grounded orbital mechanics, Earth–Moon trajectory rendered in WebGL / Three.js.</p>
                     <div class="card-tags">
@@ -1046,18 +1161,17 @@
             <!-- 03 MOTHERLAND — NARROW -->
             <a href="https://www.motherlang.com/" target="_blank" class="project-card card-narrow reveal" style="transition-delay:.05s">
                 <div class="card-visual">
-                    <div class="card-viz viz-mother" style="font-size:2.4rem;letter-spacing:.14em;">MOTHERLAND</div>
+                    <img src="Assets/Images/projects/motherlang.jpg" alt="Motherlang website screenshot" class="card-shot" loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
-                    <p class="card-num">03 &nbsp;/&nbsp; Design + Research</p>
-                    <h3 class="card-title">Motherland</h3>
-                    <p class="card-desc">Cultural identity, heritage data, and visual storytelling. Archival research meets data-driven narrative to surface underrepresented histories through interactive media.</p>
+                    <p class="card-num">04 &nbsp;/&nbsp; Product + Design</p>
+                    <h3 class="card-title">Motherlang</h3>
+                    <p class="card-desc">Heritage-language learning for the diaspora — Igbo, Yorùbá, Twi, Amharic, Zulu, Swahili, Jamaican Patois and Haitian Creole — taught through culture, context and community. Brand, site and waitlist built end to end.</p>
                     <div class="card-tags">
-                        <span class="card-tag">Data Viz</span>
-                        <span class="card-tag">D3.js</span>
-                        <span class="card-tag">Narrative Design</span>
-                        <span class="card-tag">Research</span>
+                        <span class="card-tag">Web Design</span>
+                        <span class="card-tag">Branding</span>
+                        <span class="card-tag">Language Learning</span>
                     </div>
                 </div>
                 <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
@@ -1066,17 +1180,18 @@
             <!-- 04 VTOPIA — WIDE -->
             <a href="https://vtopia.world" target="_blank" class="project-card card-wide reveal" style="transition-delay:.1s">
                 <div class="card-visual">
-                    <div class="card-viz viz-vtopia" style="font-size:4rem;letter-spacing:.1em;">VTOPIA</div>
+                    <img src="Assets/Images/projects/vtopia.jpg" alt="Vtopia website screenshot" class="card-shot" loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
-                    <p class="card-num">04 &nbsp;/&nbsp; World-Building</p>
+                    <p class="card-num">05 &nbsp;/&nbsp; Full Stack · Travel</p>
                     <h3 class="card-title">Vtopia</h3>
-                    <p class="card-desc">A speculative world-building project fusing creative writing, UI design, and generative systems. Building the infrastructure and visual language of an imagined digital society.</p>
+                    <p class="card-desc">A World Cup 2026 travel guide for Kansas City that matches visitors' interests and budget to local experiences — food, nightlife, outdoors and match days — with an AI itinerary builder, accounts and Google sign-in, and an interactive 3D globe.</p>
                     <div class="card-tags">
-                        <span class="card-tag">Creative Direction</span>
-                        <span class="card-tag">UI Design</span>
-                        <span class="card-tag">Generative</span>
+                        <span class="card-tag">Full Stack</span>
+                        <span class="card-tag">AI Itinerary</span>
+                        <span class="card-tag">3D Globe</span>
+                        <span class="card-tag">Auth</span>
                     </div>
                 </div>
                 <div class="card-arrow"><i class="fas fa-arrow-right"></i></div>
@@ -1091,7 +1206,7 @@
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
-                    <p class="card-num">05 &nbsp;/&nbsp; Game Dev</p>
+                    <p class="card-num">06 &nbsp;/&nbsp; Game Dev</p>
                     <h3 class="card-title">Go-Sprite</h3>
                     <p class="card-desc">2D video game built in Godot with C++. A tight game design project exploring player mechanics and procedural elements.</p>
                     <div class="card-tags">
@@ -1107,11 +1222,11 @@
             <a href="https://damipop7.github.io/Sax-school/" target="_blank"
                class="project-card card-half reveal" style="transition-delay:.12s">
                 <div class="card-visual">
-                    <div class="card-viz viz-sax">SAX</div>
+                    <img src="Assets/Images/projects/sax-school.jpg" alt="Sax School website screenshot" class="card-shot" loading="lazy">
                     <div class="card-overlay"></div>
                 </div>
                 <div class="card-body">
-                    <p class="card-num">06 &nbsp;/&nbsp; Music + Web</p>
+                    <p class="card-num">07 &nbsp;/&nbsp; Music + Web</p>
                     <h3 class="card-title">Sax School</h3>
                     <p class="card-desc">A fully designed and built saxophone school website — clean UI, course structure, and a passion for music education made interactive.</p>
                     <div class="card-tags">
@@ -1270,10 +1385,10 @@ $reveals.forEach(el=>revealIO.observe(el));
 
 /* ── SKILLS TICKER ─────────────────────────────────────── */
 const tickerSkills = [
-    'Python','Machine Learning','Data Science','JavaScript',
-    'React','SQL','Tableau','D3.js','TensorFlow','VADER NLP',
-    'Salesforce','Power BI','scikit-learn','Pandas','NumPy',
-    'Docker','Azure','Three.js','WebGL','Godot','C++'
+    'SQL','Python','Power BI','Azure Data Factory','Dynamics 365',
+    'Power Automate','Power Apps','Snowflake','Tableau','R',
+    'Machine Learning','scikit-learn','Pandas','VADER NLP','AWS Lambda',
+    'Airflow','Fivetran','Postman','JavaScript','React','Three.js','Docker'
 ];
 const $ticker = document.getElementById('ticker-track');
 const doubled = [...tickerSkills,...tickerSkills];
@@ -1289,14 +1404,14 @@ doubled.forEach(s=>{
     const canvas = document.getElementById('word-cloud-canvas');
     if(!canvas) return;
     const SKILLS = [
-        {t:'Python',          w:10},{t:'Machine Learning',w: 9},{t:'Data Science',   w: 9},
-        {t:'SQL',             w: 8},{t:'JavaScript',     w: 8},{t:'Tableau',         w: 7},
-        {t:'Pandas',          w: 7},{t:'React',          w: 6},{t:'Salesforce',      w: 6},
-        {t:'NumPy',           w: 5},{t:'scikit-learn',   w: 5},{t:'TensorFlow',      w: 5},
-        {t:'D3.js',           w: 5},{t:'Power BI',       w: 4},{t:'NLP',             w: 4},
-        {t:'Git',             w: 4},{t:'HTML / CSS',     w: 4},{t:'Docker',          w: 3},
-        {t:'Azure',           w: 3},{t:'Three.js',       w: 3},{t:'VADER',           w: 2},
-        {t:'WebGL',           w: 2},{t:'C++',            w: 2},{t:'Godot',           w: 2},
+        {t:'SQL',             w:10},{t:'Python',         w:10},{t:'Power BI',        w: 9},
+        {t:'Azure Data Factory',w:8},{t:'Dynamics 365',  w: 8},{t:'Power Automate',  w: 7},
+        {t:'Tableau',         w: 7},{t:'Snowflake',      w: 7},{t:'Machine Learning',w: 6},
+        {t:'Power Apps',      w: 6},{t:'Pandas',         w: 5},{t:'scikit-learn',    w: 5},
+        {t:'R',               w: 5},{t:'AWS Lambda',     w: 4},{t:'Airflow',         w: 4},
+        {t:'Postman',         w: 4},{t:'JavaScript',     w: 4},{t:'NLP',             w: 4},
+        {t:'Git',             w: 3},{t:'React',          w: 3},{t:'Docker',          w: 3},
+        {t:'Three.js',        w: 2},{t:'Fivetran',       w: 2},{t:'Godot',           w: 2},
     ];
     const DPR = Math.min(window.devicePixelRatio||1, 2);
     let placed = [], hovIdx = -1;
